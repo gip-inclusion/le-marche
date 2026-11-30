@@ -28,7 +28,6 @@ from itertools import batched
 import requests
 from django.db.models import F
 from django.utils import timezone
-from sentry_sdk.crons import monitor
 
 from lemarche.siaes.models import Siae, SiaePublicMarket
 from lemarche.utils.apis import api_decp
@@ -89,7 +88,6 @@ class Command(BaseCommand):
         parser.add_argument("--limit", type=int, default=None, help="Limiter le nombre de structures à traiter")
         parser.add_argument("--wet-run", action="store_true", help="Appliquer les changements en base de données")
 
-    @monitor(monitor_slug="sync_siaes_decp_details")
     def handle(self, *args, **options):
         sync_start = timezone.now()
         date_limit = (sync_start - timedelta(days=3 * 365)).strftime("%Y-%m-%d")

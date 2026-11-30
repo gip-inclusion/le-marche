@@ -1,7 +1,6 @@
 from itertools import batched
 
 from django.conf import settings
-from sentry_sdk.crons import monitor
 
 from lemarche.siaes.models import Siae
 from lemarche.utils.commands import BaseCommand
@@ -22,7 +21,6 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument("--id", type=int, default=None, help="Indiquer l'ID d'une structure")
 
-    @monitor(monitor_slug="update_siae_super_badge_field")
     def handle(self, *args, **options):
         self.stdout_messages_info("Updating Siae super_badge field...")
 

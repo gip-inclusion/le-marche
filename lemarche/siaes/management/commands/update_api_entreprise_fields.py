@@ -4,7 +4,6 @@ import time
 
 from django.db.models import Q
 from django.utils import timezone
-from sentry_sdk.crons import monitor
 
 from lemarche.siaes.constants import SIAE_LEGAL_FORM_CHOICE_LIST
 from lemarche.siaes.models import Siae
@@ -46,7 +45,6 @@ class Command(BaseCommand):
         parser.add_argument("--limit", type=int, default=None, help="Limiter le nombre de structures à processer")
         parser.add_argument("--wet-run", action="store_true", help="Exécuter les requêtes en base de données")
 
-    @monitor(monitor_slug="update_api_entreprise_fields")
     def handle(self, *args, **options):
         self.stdout_info("-" * 80)
         self.stdout_info("Populating API Entreprise fields...")

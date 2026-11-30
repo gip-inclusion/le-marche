@@ -1,5 +1,3 @@
-from sentry_sdk.crons import monitor
-
 from lemarche.companies.models import Company
 from lemarche.utils.commands import BaseCommand
 from lemarche.utils.tasks import send_slack_message
@@ -13,7 +11,6 @@ class Command(BaseCommand):
     - ./manage.py update_company_count_fields
     """
 
-    @monitor(monitor_slug="update_company_count_fields")
     def handle(self, *args, **options):
         self.stdout_messages_info("Updating Company count fields...")
 
