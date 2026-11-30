@@ -2229,7 +2229,7 @@ wheels = [
 
 [[package]]
 name = "wagtail-localize"
-version = "1.14.5"
+version = "1.15"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
@@ -2237,9 +2237,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "wagtail" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/50/09/edc4a6a17edcdf78d2a5bf8395e68f991c709d101aad0ce4fc636b0f9ef0/wagtail_localize-1.14.5.tar.gz", hash = "sha256:7e21bb845bd0142a554a8ddb5819450782107dac94756a90f56085991a4c318d", size = 1189851, upload-time = "2026-08-19T15:11:22.001Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d3/45/3b19e04d4bf175199220e6f982c3b127404df169e30502a604a9d2835b9e/wagtail_localize-1.15.tar.gz", hash = "sha256:f0427dc7cf9fcb0c618dc409dd9ca9b03b796e56e09b5e25562776bf57455c17", size = 1215215, upload-time = "2026-11-23T15:05:13.517Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/27/64/59c70f0c48e37bcec2706963adbe5a577e178bdf56790f10e581ffff8f35/wagtail_localize-1.14.5-py3-none-any.whl", hash = "sha256:c08841d1d982e238b4cf5fb8e5d4cace82cf8e8d255fd0db4fa11dd874d7c0fd", size = 535341, upload-time = "2026-08-19T15:11:20.441Z" },
+    { url = "https://files.pythonhosted.org/packages/91/9f/4b136d985748bbf3075118d838bcebe974a06c031599db022f54adc9bb49/wagtail_localize-1.15-py3-none-any.whl", hash = "sha256:825799816efb63f85cf7a4afbed752794eae00e0a262d9ff8013919edf11a04f", size = 536986, upload-time = "2026-11-23T15:05:12.071Z" },
 ]
 
 [[package]]
