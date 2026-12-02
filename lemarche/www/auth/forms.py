@@ -8,7 +8,7 @@ from dsfr.forms import DsfrBaseForm
 from lemarche.sectors.models import Sector
 from lemarche.users import constants as user_constants
 from lemarche.users.models import User
-from lemarche.users.validators import professional_email_validator
+from lemarche.users.validators import person_name_validator, professional_email_validator
 from lemarche.utils.constants import EMPTY_CHOICE
 from lemarche.utils.fields import GroupedModelMultipleChoiceField
 from lemarche.utils.password_validation import CnilCompositionPasswordValidator
@@ -28,8 +28,8 @@ class CustomSignupForm(SignupForm, DsfrBaseForm):
     kind = forms.ChoiceField(
         label="Indiquez votre profil", widget=forms.RadioSelect, choices=KIND_CHOICES_FORM, required=True
     )
-    first_name = forms.CharField(label="Votre prénom", required=True)
-    last_name = forms.CharField(label="Votre nom", required=True)
+    first_name = forms.CharField(label="Votre prénom", required=True, validators=[person_name_validator])
+    last_name = forms.CharField(label="Votre nom", required=True, validators=[person_name_validator])
     phone = forms.CharField(
         label="Votre numéro de téléphone",
         max_length=35,
