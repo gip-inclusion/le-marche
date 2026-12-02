@@ -15,6 +15,7 @@ from selenium.webdriver.support.select import Select
 
 from lemarche.cms.snippets import Paragraph
 from lemarche.users.models import User
+from lemarche.utils.apis import api_brevo
 from lemarche.www.auth.forms import CustomSignupForm
 from tests.siaes.factories import SiaeFactory
 from tests.users.factories import DEFAULT_PASSWORD, UserFactory
@@ -486,6 +487,56 @@ class SignupEnumerationTest(TestCase):
         self.assertEqual(response.url, reverse("account_email_verification_sent"))
         self.assertNotIn("_auth_user_id", self.client.session)
         self.assertEqual(len(self.emails_to(user.email)), 1)
+
+
+class SignupBrevoContactTest(TestCase):
+    """Anyone can sign up with an address that is not theirs: only add the contact to Brevo once confirmed"""
+
+    def setUp(self):
+        add_to_contact_list_patcher = patch("lemarche.users.adapter.add_to_contact_list")
+        self.add_to_contact_list = add_to_contact_list_patcher.start()
+        self.addCleanup(add_to_contact_list_patcher.stop)
+
+    def signup(self, email):
+        form_data = {
+            "kind": User.KIND_SIAE,
+            "accept_rgpd": True,
+            "first_name": "Prenom",
+            "last_name": "Nom",
+            "phone": "0123456789",
+            "email": email,
+            "password1": DEFAULT_PASSWORD,
+            "password2": DEFAULT_PASSWORD,
+        }
+        self.client.post(reverse("account_signup"), data=form_data)
+        return User.objects.get(email=email)
+
+    def confirm(self, email_address):
+        key = EmailConfirmationHMAC(email_address).key
+        self.client.post(reverse("account_confirm_email", args=[key]))
+
+    def test_contact_is_not_added_to_brevo_at_signup(self):
+        self.signup("new@example.com")
+
+        self.add_to_contact_list.assert_not_called()
+
+    def test_contact_is_added_to_brevo_once_the_address_is_confirmed(self):
+        user = self.signup("new@example.com")
+
+        self.confirm(EmailAddress.objects.get(user=user))
+
+        self.add_to_contact_list.assert_called_once_with(user, "signup")
+
+    def test_brevo_error_does_not_prevent_the_confirmation(self):
+        self.add_to_contact_list.side_effect = api_brevo.BrevoApiError("Brevo is down")
+        user = self.signup("new@example.com")
+        email_address = EmailAddress.objects.get(user=user)
+
+        self.confirm(email_address)
+
+        email_address.refresh_from_db()
+        self.assertTrue(email_address.verified)
+        self.assertEqual(int(self.client.session["_auth_user_id"]), user.id)
 
 
 class LoginViewEnumerationTest(TestCase):

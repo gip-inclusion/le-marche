@@ -79,14 +79,24 @@ class LeMarcheAccountAdapter(DefaultAccountAdapter):
         if commit:
             user.save()
             user.sectors.set(form.cleaned_data.get("sectors"))
-            try:
-                # add to Brevo list (to send welcome email + automation)
-                add_to_contact_list(user, "signup")
-            except api_brevo.BrevoApiError:
-                # Log the error but do not raise it, as this is not critical for user creation
-                # no need to add more logging here, as the BrevoApiError is already logged in add_to_contact_list
-                pass
             # signup notification email and slack notification for the team
             notify_team_new_user(user)
+            # the user is added to Brevo once the email address is confirmed (see confirm_email)
 
         return user
+
+    def confirm_email(self, request, email_address):
+        """
+        Add the user to Brevo (to send the welcome email + automation) only once the address is confirmed:
+        anyone can sign up with an address that is not theirs, Brevo must not email it.
+        """
+        confirmed = super().confirm_email(request, email_address)
+        user = email_address.user
+        if confirmed and email_address.verified and email_address.email.lower() == user.email.lower():
+            try:
+                add_to_contact_list(user, "signup")
+            except api_brevo.BrevoApiError:
+                # Log the error but do not raise it, as this is not critical for the email confirmation
+                # no need to add more logging here, as the BrevoApiError is already logged in add_to_contact_list
+                pass
+        return confirmed
