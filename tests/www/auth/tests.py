@@ -356,6 +356,43 @@ class SignupFormTestcase(TestCase):
         form = CustomSignupForm(data=self.form_data)
         self.assertTrue(form.is_valid())
 
+    def test_valid_names(self):
+        self.form_data["kind"] = User.KIND_INDIVIDUAL
+        self.form_data["email"] = "individual@example.com"
+        for first_name, last_name in [
+            ("Jean-Pierre", "D'Arc"),
+            ("Élodie", "Le Gall"),
+            ("Aïssatou", "N’Diaye"),
+            ("  Zoé ", "Müller"),
+        ]:
+            with self.subTest(first_name=first_name, last_name=last_name):
+                form = CustomSignupForm(data=self.form_data | {"first_name": first_name, "last_name": last_name})
+                self.assertTrue(form.is_valid(), form.errors)
+
+    def test_names_with_links_or_special_characters_are_refused(self):
+        """The name is sent in the confirmation email: a URL typed as a name would be mailed to a stranger"""
+        self.form_data["kind"] = User.KIND_INDIVIDUAL
+        self.form_data["email"] = "individual@example.com"
+        spam = "Claim Your Standing Bonus cg493830.tw1.ru Lv KB Lock In Your Position Money"
+        for name in [
+            spam,
+            "example.com",
+            "https://example",
+            "contact@example",
+            "Jean2",
+            "Jean_Pierre",
+            "<b>Jean</b>",
+            "Jean  Pierre",
+            "-Jean",
+            "Jean-",
+            "a" * 51,
+        ]:
+            for field in ["first_name", "last_name"]:
+                with self.subTest(field=field, name=name):
+                    form = CustomSignupForm(data=self.form_data | {field: name})
+                    self.assertFalse(form.is_valid())
+                    self.assertIn(field, form.errors)
+
 
 class SignupEnumerationTest(TestCase):
     """The signup response must not reveal whether an address already has an account (V16)"""
