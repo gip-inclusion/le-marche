@@ -5,7 +5,7 @@ import os
 
 import sentry_sdk
 from sentry_sdk.integrations.django import DjangoIntegration
-from sentry_sdk.integrations.logging import LoggingIntegration, ignore_logger
+from sentry_sdk.integrations.logging import LoggingIntegration, ignore_logger_for_events
 
 
 def strip_sentry_sensitive_data(event, hint):
@@ -30,7 +30,8 @@ def strip_sentry_sensitive_data(event, hint):
 
 
 sentry_logging = LoggingIntegration(
-    level=logging.INFO,  # Capture info and above as breadcrumbs.
+    level=None,  # Do not send logs as Sentry Logs.
+    breadcrumb_level=logging.INFO,  # Capture info and above as breadcrumbs.
     event_level=logging.WARNING,  # Send warnings as events.
 )
 
@@ -48,9 +49,12 @@ def sentry_init(dsn):
         # of transactions for performance monitoring.
         # We recommend adjusting this value in production.
         traces_sample_rate=traces_sample_rate,
-        # Associate users (ID+email+username+IP) to errors.
-        # https://docs.sentry.io/platforms/python/django/
-        send_default_pii=True,
+        # Users (ID+email+username+IP) are associated to errors by default (data_collection["user_info"]).
+        data_collection={
+            # Only the body of the requests received, not the ones of the requests made to other services
+            # (Brevo, API Entreprise...), which are full of personal data.
+            "http_bodies": ["incoming_request"],
+        },
         # Filter out sensitive email and username.
         # Unfortunately ip_address cannot be filtered out.
         # https://docs.sentry.io/error-reporting/configuration/filtering/?platform=python
@@ -60,5 +64,5 @@ def sentry_init(dsn):
         # only ever works here (without access to `request.user`)
         # and is silently ignored when used in `context_processors.py` to get access to `request.user`.
     )
-    ignore_logger("django.security.DisallowedHost")
-    ignore_logger("django_datadog_logger.middleware.request_log")
+    ignore_logger_for_events("django.security.DisallowedHost")
+    ignore_logger_for_events("django_datadog_logger.middleware.request_log")
