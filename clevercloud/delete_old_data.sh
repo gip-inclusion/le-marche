@@ -21,3 +21,4 @@ django-admin delete_old_users
 django-admin delete_old_tenders
 django-admin delete_old_draft_tenders
 django-admin delete_old_trackers
+django-admin crm_brevo_clean_contact_lists
