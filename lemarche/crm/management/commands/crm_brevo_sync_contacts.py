@@ -17,7 +17,7 @@ class Command(BaseCommand):
     Script to send Users to Brevo CRM and/or save their Brevo contact ID
 
     Features:
-    - Synchronizes users of a specific type with Brevo
+    - Synchronizes active users with a confirmed email address, optionally of a specific type, with Brevo
     - Can check existing contacts before creating new ones
     - Automatic error handling and retries
 
@@ -100,8 +100,12 @@ class Command(BaseCommand):
         )
 
     def _build_users_queryset(self):
-        """Build the queryset for users based on command arguments."""
-        users_qs = User.objects.filter(is_active=True)
+        """Build the queryset for users based on command arguments.
+
+        Only active users whose email address has been confirmed are synchronized: anyone can sign up with an
+        address that is not theirs, Brevo must not email it.
+        """
+        users_qs = User.objects.all().has_verified_email()
 
         if self.kind_users:
             users_qs = users_qs.filter(kind=self.kind_users)

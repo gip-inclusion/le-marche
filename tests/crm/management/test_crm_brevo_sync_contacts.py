@@ -3,6 +3,7 @@ from io import StringIO
 from unittest.mock import patch
 
 import freezegun
+from allauth.account.models import EmailAddress
 from django.core.management import call_command
 from django.test import TransactionTestCase
 from django.utils import timezone
@@ -12,17 +13,23 @@ from lemarche.utils.apis.api_brevo import BrevoApiError
 from tests.users.factories import UserFactory
 
 
+def create_user_with_verified_email(**kwargs):
+    user = UserFactory(**kwargs)
+    EmailAddress.objects.create(user=user, email=user.email, verified=True, primary=True)
+    return user
+
+
 class CrmBrevoSyncContactsCommandTest(TransactionTestCase):
     """Tests for the crm_brevo_sync_contacts management command."""
 
     def setUp(self):
         # Create test users
-        self.user1 = UserFactory(email="user1@example.com", kind="BUYER")
-        self.user2 = UserFactory(email="user2@example.com", kind="BUYER")
-        self.user3 = UserFactory(email="user3@example.com", kind="SIAE")
+        self.user1 = create_user_with_verified_email(email="user1@example.com", kind="BUYER")
+        self.user2 = create_user_with_verified_email(email="user2@example.com", kind="BUYER")
+        self.user3 = create_user_with_verified_email(email="user3@example.com", kind="SIAE")
 
         # User with existing Brevo ID
-        self.user4 = UserFactory(email="user4@example.com", kind="BUYER", brevo_contact_id=123)
+        self.user4 = create_user_with_verified_email(email="user4@example.com", kind="BUYER", brevo_contact_id=123)
 
     @patch("lemarche.crm.management.commands.crm_brevo_sync_contacts.api_brevo.BrevoContactsApiClient")
     def test_sync_contacts_basic(self, mock_brevo_contacts_client):
@@ -38,6 +45,24 @@ class CrmBrevoSyncContactsCommandTest(TransactionTestCase):
         output = out.getvalue()
         self.assertIn("Total number of users to process: 4", output)
         self.assertIn("Created: 4", output)
+
+    @patch("lemarche.crm.management.commands.crm_brevo_sync_contacts.api_brevo.BrevoContactsApiClient")
+    def test_sync_contacts_only_users_with_a_verified_email(self, mock_brevo_contacts_client):
+        """Anyone can sign up with an address that is not theirs: Brevo must not email unconfirmed addresses."""
+        mock_client_instance = mock_brevo_contacts_client.return_value
+        user_unverified = UserFactory(email="unverified@example.com", kind="BUYER")
+        EmailAddress.objects.create(user=user_unverified, email=user_unverified.email, verified=False)
+        UserFactory(email="no-email-address@example.com", kind="BUYER")
+        create_user_with_verified_email(email="inactive@example.com", kind="BUYER", is_active=False)
+        user_other_email_verified = UserFactory(email="changed@example.com", kind="BUYER")
+        EmailAddress.objects.create(user=user_other_email_verified, email="previous@example.com", verified=True)
+
+        out = StringIO()
+        call_command("crm_brevo_sync_contacts", stdout=out)
+
+        synced_users = {call.kwargs["user"] for call in mock_client_instance.create_contact.call_args_list}
+        self.assertEqual(synced_users, {self.user1, self.user2, self.user3, self.user4})
+        self.assertIn("Total number of users to process: 4", out.getvalue())
 
     @patch("lemarche.crm.management.commands.crm_brevo_sync_contacts.api_brevo.BrevoContactsApiClient")
     def test_sync_contacts_with_kind_filter(self, mock_brevo_contacts_client):
@@ -217,8 +242,8 @@ class CrmBrevoSyncContactsCommandTest(TransactionTestCase):
     def test_multiple_user_kinds(self):
         """Test with users of different kinds."""
         # Create additional users of different types
-        UserFactory(email="admin@example.com", kind="ADMIN")
-        UserFactory(email="partner@example.com", kind="PARTNER")
+        create_user_with_verified_email(email="admin@example.com", kind="ADMIN")
+        create_user_with_verified_email(email="partner@example.com", kind="PARTNER")
 
         out = StringIO()
         call_command("crm_brevo_sync_contacts", kind_users="ADMIN", dry_run=True, stdout=out)
