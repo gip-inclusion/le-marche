@@ -584,14 +584,14 @@ wheels = [
 
 [[package]]
 name = "django-modelcluster"
-version = "6.5"
+version = "6.5.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/34/0f/c5fd0c280a10224d619325783bfaab5a54903f82340e41ae21ab3127ebc9/django_modelcluster-6.5.tar.gz", hash = "sha256:459cbf0fb3bbc8c15ea9a2a062abc0d1ef935a38e04aa8ac3cb241c826bbc6dd", size = 29707, upload-time = "2026-05-01T12:25:33.524Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b7/38/d8036185b4ca9c982b2a5729945e6aae76b52d487c44495684ee318bde15/django_modelcluster-6.5.1.tar.gz", hash = "sha256:a33f28fab3dce2031ab2f4eb4ddb7cb82d8f5d1a620fa0547350170db80a7d35", size = 30353, upload-time = "2026-11-30T11:04:35.064Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cd/57/cdcdea9a56d114e9217d52ce9a8af19ad7fe8a0996faf8480d3f286c02e0/django_modelcluster-6.5-py3-none-any.whl", hash = "sha256:469b380a294027d5211d0e5d5746e0381f445b058d2229977a58fe0f1c58a596", size = 29865, upload-time = "2026-05-01T12:25:31.886Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/ee/11a8bc9cd4d216bcd63df873c4474ea13d59240695acc0439cfd13c7bc0b/django_modelcluster-6.5.1-py3-none-any.whl", hash = "sha256:beb2c942348c8cbe2b589e651ed6e61d61c70c8f20b28499aa9683d04637d5da", size = 30114, upload-time = "2026-11-30T11:04:33.903Z" },
 ]
 
 [[package]]
