@@ -190,6 +190,7 @@ WAGTAIL_APPS = [
     "sites_conformes.core",
     "sites_conformes.blog",
     "sites_conformes.events",
+    "sites_conformes.menus",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + DJANGO_DSFR_APPS + THIRD_PARTY_APPS + LOCAL_APPS + WAGTAIL_APPS
