@@ -619,14 +619,14 @@ wheels = [
 
 [[package]]
 name = "django-otp"
-version = "1.7.6"
+version = "1.8.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6c/f0/ee8f799266aebb15766aa5036ceb4127dbb2c2cfb283bdb0547439f1e191/django_otp-1.7.6.tar.gz", hash = "sha256:58d13cdea0a79df8f920771d85edddcfd25edcf2bad7f4c49e60aafe35a9ba6d", size = 79706, upload-time = "2026-12-04T17:54:19.923Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d5/34/8ec9d133837f37021c4f6ec6b45e8256694031c3d544d31bbf4fed56b8c3/django_otp-1.8.1.tar.gz", hash = "sha256:284cd8cc79a05cbcf7fc38cef93414d824a9422c88381e15f227afa94382554c", size = 80768, upload-time = "2026-12-10T16:55:36.728Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/56/86/6e456a2a985ab8cf44a933c5affedc6c291494c5ce89ee09ac0328043560/django_otp-1.7.6-py3-none-any.whl", hash = "sha256:2a618765a6f3cae2afd697e94ec41037b479332eec2f3a3b7d89a5f1e3f6210c", size = 73696, upload-time = "2026-12-04T17:54:18.848Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/0a/6c1a178cff0972c8efd762887cc0f854585648b3e17a94eca5610ab36a25/django_otp-1.8.1-py3-none-any.whl", hash = "sha256:983f1417df45bca6d3003ded6ecfe9b5d87b34dd09d1393aa4ce79acb476b03b", size = 73939, upload-time = "2026-12-10T16:55:38.294Z" },
 ]
 
 [[package]]
