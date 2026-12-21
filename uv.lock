@@ -511,15 +511,15 @@ wheels = [
 
 [[package]]
 name = "django-dsfr"
-version = "3.6.1"
+version = "3.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
     { name = "django-widget-tweaks" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8a/f7/bba0b053e4909ce5c064ad19a0ac9d192ad6b59e8569526ba183394b3438/django_dsfr-3.6.1.tar.gz", hash = "sha256:9d5888b6ab8d25a2ec0cd87ed3b2db3babe7200cc521c76bab8eef43a60b4397", size = 2750449, upload-time = "2026-09-30T13:05:55.561Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/58/54/c80a638841e9363cb32b25fcbf5421c2b8eceba18948398525e78db770a3/django_dsfr-3.7.0.tar.gz", hash = "sha256:bb78d0c45555c4748ebaa58738d25860f70a362bd6abddf4558081d73b33a8c6", size = 2769561, upload-time = "2026-12-15T10:39:55.685Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f5/8f/77593ebcd8eb68e281ecc7f733cf0e3d3e0c56b1d12a6c8b67847710231c/django_dsfr-3.6.1-py3-none-any.whl", hash = "sha256:c59bb7db779d7a605f5be26c9d9f0dfe4a44073f861148df5a22c85bdb250067", size = 3497571, upload-time = "2026-09-30T13:05:53.668Z" },
+    { url = "https://files.pythonhosted.org/packages/90/45/9807a72f86598c6adad8ac0034098de0242f70edb2ccc90177ec4478ff6f/django_dsfr-3.7.0-py3-none-any.whl", hash = "sha256:ebb7b1c4c77af76f02075f42398a9fdf5099672019ad428d8e3c11e42c792899", size = 3499743, upload-time = "2026-12-15T10:39:54.182Z" },
 ]
 
 [[package]]
