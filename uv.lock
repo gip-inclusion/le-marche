@@ -752,14 +752,14 @@ wheels = [
 
 [[package]]
 name = "django-widget-tweaks"
-version = "1.6.0"
+version = "1.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1c/14/bacd4a416e9059dc4f7dde06d4802112cd30fa4718bc1c5e8cbb9042c54e/django_widget_tweaks-1.6.0.tar.gz", hash = "sha256:499d0f48958b14f0bfbd862467c71681e4dfc815de97069a5b6e8002fabca074", size = 16538, upload-time = "2026-11-22T15:31:31.609Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/69/9c/3e788da98dc108eeaeb51d4bfff378ab3fcb1e8ecdaed0e35fe5f5c22256/django_widget_tweaks-1.7.0.tar.gz", hash = "sha256:e218a91ea6ee287fe441d8ef601db1f847ab6bb4b3b655a4425d661325724dea", size = 24411, upload-time = "2026-12-20T16:31:15.961Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7d/3b/99133c3f6b3d18559dd450c5053616737502199a8c0bffeaae6ce8d93c6d/django_widget_tweaks-1.6.0-py3-none-any.whl", hash = "sha256:4c53824ae0b44f89c0a0011eada8d656647384c0dd34ba96663e47b4bd6dadbd", size = 9658, upload-time = "2026-11-22T15:31:30.391Z" },
+    { url = "https://files.pythonhosted.org/packages/c3/21/979a186108544bdc271165b992bd7876e56ee7da83a23709696be253d1c1/django_widget_tweaks-1.7.0-py3-none-any.whl", hash = "sha256:0042d53f3a281e948595f87cb465fa173d0281066c781ccef67fdb8e94cdce90", size = 11617, upload-time = "2026-12-20T16:31:14.934Z" },
 ]
 
 [[package]]
